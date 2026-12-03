@@ -1,0 +1,11 @@
+{
+  "name": "gimme-tokens",
+  "owner": { "name": "XANDER S-YZ" },
+  "plugins": [
+    {
+      "name": "limit-sings",
+      "source": "./",
+      "description": "Plays the \"Gimme tokens!\" belt when Claude Code hits its usage limit."
+    }
+  ]
+}
