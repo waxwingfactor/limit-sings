@@ -29,8 +29,16 @@ case "$last" in ''|*[!0-9]*) last=0 ;; esac
 [ $((now - last)) -lt 60 ] && exit 0
 echo "$now" > "$stamp"
 
-# The player is detached, so the sound finishes even if Claude Code exits first.
-play() { nohup "$@" >/dev/null 2>&1 & }
+# The player runs in its own session, so the sound finishes even if Claude Code exits first.
+play() {
+  if command -v setsid >/dev/null 2>&1; then
+    setsid "$@" >/dev/null 2>&1 &
+  elif command -v perl >/dev/null 2>&1; then
+    perl -e 'use POSIX (); fork and exit; POSIX::setsid(); exec @ARGV' "$@" >/dev/null 2>&1
+  else
+    nohup "$@" >/dev/null 2>&1 &
+  fi
+}
 
 if command -v afplay >/dev/null 2>&1; then
   play afplay -v "${GIMME_TOKENS_VOLUME:-1}" "$sound"

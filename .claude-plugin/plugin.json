@@ -1,7 +1,7 @@
 {
   "name": "limit-sings",
   "description": "Plays the \"Gimme tokens!\" belt from the song GIMME TOKENS when Claude Code hits its usage limit.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": { "name": "XANDER S-YZ", "url": "https://gimmetokens.store" },
   "homepage": "https://gimmetokens.store/pages/listen",
   "keywords": ["sound", "usage-limit", "hooks", "fun"]
