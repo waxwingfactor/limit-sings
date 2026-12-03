@@ -8,7 +8,7 @@ A Claude Code plugin. When you hit your usage limit ("You've hit your 5-hour lim
 In Claude Code:
 
 ```
-/plugin marketplace add GITHUB_OWNER/limit-sings
+/plugin marketplace add waxwingfactor/limit-sings
 /plugin install limit-sings@gimme-tokens
 ```
 
