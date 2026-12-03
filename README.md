@@ -12,6 +12,12 @@ In Claude Code:
 /plugin install limit-sings@gimme-tokens
 ```
 
+Or from a shell, as one line:
+
+```
+claude plugin marketplace add waxwingfactor/limit-sings && claude plugin install limit-sings@gimme-tokens
+```
+
 Needs Claude Code with the `StopFailure` hook and a sound player: `afplay` (macOS, built in), or `ffplay` /
 `mpg123` (Linux), or PowerShell (Windows, untested).
 
