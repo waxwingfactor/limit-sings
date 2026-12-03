@@ -18,7 +18,7 @@ Needs Claude Code with the `StopFailure` hook and a sound player: `afplay` (macO
 ## How it works
 
 Claude Code runs the `StopFailure` hook when a turn ends on an API error. The plugin listens for the error
-`rate_limit` and plays `sounds/gimme-tokens.mp3`, in the background, at most once a minute, so ten subagents
+`rate_limit` and plays `sounds/gimme-tokens.mp3`, at most once a minute, so ten subagents
 hitting the limit together sing once.
 
 ## Settings

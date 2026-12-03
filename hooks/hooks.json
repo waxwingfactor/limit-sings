@@ -4,7 +4,7 @@
       {
         "matcher": "rate_limit",
         "hooks": [
-          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/sing.sh", "async": true }
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/sing.sh" }
         ]
       }
     ]

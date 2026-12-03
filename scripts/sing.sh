@@ -29,15 +29,18 @@ case "$last" in ''|*[!0-9]*) last=0 ;; esac
 [ $((now - last)) -lt 60 ] && exit 0
 echo "$now" > "$stamp"
 
+# The player is detached, so the sound finishes even if Claude Code exits first.
+play() { nohup "$@" >/dev/null 2>&1 & }
+
 if command -v afplay >/dev/null 2>&1; then
-  exec afplay -v "${GIMME_TOKENS_VOLUME:-1}" "$sound"
+  play afplay -v "${GIMME_TOKENS_VOLUME:-1}" "$sound"
 elif command -v paplay >/dev/null 2>&1 && [ "${sound##*.}" != "mp3" ]; then
-  exec paplay "$sound"
+  play paplay "$sound"
 elif command -v ffplay >/dev/null 2>&1; then
-  exec ffplay -nodisp -autoexit -loglevel quiet "$sound"
+  play ffplay -nodisp -autoexit -loglevel quiet "$sound"
 elif command -v mpg123 >/dev/null 2>&1; then
-  exec mpg123 -q "$sound"
+  play mpg123 -q "$sound"
 elif command -v powershell.exe >/dev/null 2>&1; then
-  exec powershell.exe -NoProfile -Command "Add-Type -AssemblyName presentationCore; \$p = New-Object System.Windows.Media.MediaPlayer; \$p.Open([uri]'$(wslpath -w "$sound" 2>/dev/null || echo "$sound")'); \$p.Play(); Start-Sleep -Seconds 8"
+  play powershell.exe -NoProfile -Command "Add-Type -AssemblyName presentationCore; \$p = New-Object System.Windows.Media.MediaPlayer; \$p.Open([uri]'$(wslpath -w "$sound" 2>/dev/null || echo "$sound")'); \$p.Play(); Start-Sleep -Seconds 8"
 fi
 exit 0
